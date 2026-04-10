@@ -1,0 +1,278 @@
+<!-- START: Court Fee Calculator Widget -->
+<div class="cfc-container">
+  <div class="cfc-card">
+    
+    <div class="cfc-header">
+      <!-- Optional Icon -->
+      <span class="cfc-icon">⚖️</span>
+      <h2>Court Fee Calculator</h2>
+    </div>
+
+    <form id="cfc-form">
+      <div class="cfc-group">
+        <label for="cfc-amount">VALUATION AMOUNT (NPR)</label>
+        <input type="text" id="cfc-amount" placeholder="e.g. 5,000,000" required>
+      </div>
+
+      <div class="cfc-group">
+        <label for="cfc-type">TYPE OF SUIT</label>
+        <div class="cfc-select-wrapper">
+          <select id="cfc-type">
+            <option value="civil">Civil Dispute</option>
+            <option value="land">Land Revenue</option>
+            <option value="family">Family Division</option>
+            <option value="commercial">Commercial</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="submit" class="cfc-btn">CALCULATE FEE</button>
+      
+      <p class="cfc-footer-text">Estimation based on current National Judicial Rules.</p>
+    </form>
+
+    <!-- RESULT BOX (Hidden by default) -->
+    <div id="cfc-result" class="cfc-result" style="display: none;">
+      <div class="cfc-result-content">
+        <span class="cfc-res-label">Estimated Fee</span>
+        <span class="cfc-res-value" id="cfc-display-total">NPR 0</span>
+      </div>
+      <div class="cfc-result-breakdown" id="cfc-breakdown-text"></div>
+    </div>
+
+  </div>
+</div>
+
+<style>
+/* --- CSS STYLES --- */
+.cfc-container {
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+  /* This background matches the image background */
+  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); 
+  border-radius: 12px;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+.cfc-card {
+  background: rgba(255, 255, 255, 0.1); /* Glass effect */
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 30px;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 450px;
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+}
+
+.cfc-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.cfc-icon {
+  font-size: 1.5rem;
+  margin-right: 10px;
+  color: #fbbf24; /* Gold icon */
+}
+
+.cfc-card h2 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+
+.cfc-group {
+  margin-bottom: 20px;
+}
+
+.cfc-group label {
+  display: block;
+  color: #e2e8f0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.cfc-group input, 
+.cfc-select-wrapper select {
+  width: 100%;
+  padding: 14px;
+  background: rgba(15, 23, 42, 0.6); /* Dark background like image */
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  color: #ffffff;
+  font-size: 1.1rem;
+  box-sizing: border-box; /* Fix padding issues */
+}
+
+.cfc-group input:focus,
+.cfc-select-wrapper select:focus {
+  outline: none;
+  border-color: #fbbf24;
+}
+
+.cfc-select-wrapper {
+  position: relative;
+}
+
+/* Custom Arrow for Select */
+.cfc-select-wrapper::after {
+  content: '▼';
+  font-size: 0.8rem;
+  color: #fff;
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.cfc-select-wrapper select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+
+.cfc-btn {
+  width: 100%;
+  padding: 16px;
+  background-color: #000080; /* NAVY BLUE as requested */
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: background-color 0.3s ease;
+}
+
+.cfc-btn:hover {
+  background-color: #000066; /* Darker Navy on hover */
+}
+
+.cfc-footer-text {
+  text-align: center;
+  color: #cbd5e1;
+  font-size: 0.8rem;
+  margin-top: 15px;
+  font-style: italic;
+}
+
+/* Result Box Styles */
+.cfc-result {
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  animation: fadeIn 0.5s ease;
+}
+
+.cfc-result-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.cfc-res-label {
+  color: #334155;
+  font-weight: 600;
+}
+
+.cfc-res-value {
+  color: #000080;
+  font-weight: 800;
+  font-size: 1.4rem;
+}
+
+.cfc-result-breakdown {
+  color: #94a3b8;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+
+<script>
+(function() {
+  // Wait for DOM to load
+  document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('cfc-form');
+    const amountInput = document.getElementById('cfc-amount');
+    const resultBox = document.getElementById('cfc-result');
+    const totalDisplay = document.getElementById('cfc-display-total');
+    const breakdownDisplay = document.getElementById('cfc-breakdown-text');
+
+    // Helper to format currency
+    function formatNPR(amount) {
+      return 'NPR ' + amount.toLocaleString('en-IN');
+    }
+
+    // Auto-format input with commas
+    amountInput.addEventListener('input', function(e) {
+      let value = e.target.value.replace(/,/g, '');
+      if (!isNaN(value) && value !== '') {
+        e.target.value = parseInt(value).toLocaleString('en-IN');
+      }
+    });
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      // Get clean number
+      let amountStr = amountInput.value.replace(/,/g, '');
+      let amount = parseFloat(amountStr);
+
+      if (isNaN(amount) || amount <= 0) {
+        alert("Please enter a valid valuation amount.");
+        return;
+      }
+
+      // --- CALCULATION LOGIC (CUSTOMIZE HERE) ---
+      // Example: 5% flat fee for demo purposes
+      // You should adjust these rules based on the actual National Judicial Rules
+      
+      let feePercentage = 0.05; // 5%
+      let calculatedFee = 0;
+      let ruleText = "";
+
+      // Logic Example based on generic tiers
+      if (amount <= 10000) {
+        calculatedFee = 1000; // Minimum fee
+        ruleText = "Base Fee";
+      } else if (amount <= 500000) {
+        calculatedFee = amount * 0.03; // 3%
+        ruleText = "3% of Valuation";
+      } else {
+        calculatedFee = amount * 0.05; // 5%
+        ruleText = "5% of Valuation (Civil)";
+      }
+
+      // Round up to nearest Rupee
+      calculatedFee = Math.ceil(calculatedFee);
+
+      // Display Results
+      totalDisplay.innerText = formatNPR(calculatedFee);
+      breakdownDisplay.innerText = `Based on: ${ruleText}`;
+      resultBox.style.display = 'block';
+    });
+  });
+})();
+</script>
+<!-- END: Court Fee Calculator Widget -->
